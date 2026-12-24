@@ -292,19 +292,26 @@ footer {
     100% { opacity: 0; transform: scale(.5); }
 }
 
-/* BUTTONS */
+/* CHRISTMAS BUTTONS */
 
 .controls {
-    position: fixed;
-    bottom: 15px;
-    right: 12px;
-    z-index: 20;
+    position: static;
     display: flex;
-    flex-direction: column;
-    gap: 9px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    width: 100%;
+    margin: 25px auto;
+    padding: 10px;
+
+    z-index: 5;
 }
 
 .controls button {
+    position: relative;
     border: 1px solid var(--gold);
     background: var(--wine);
     color: white;
@@ -314,6 +321,12 @@ footer {
     font-size: 12px;
     box-shadow: 0 4px 15px #00000022;
     cursor: pointer;
+    transition: .3s;
+}
+
+.controls button:hover {
+    background: var(--deep);
+    transform: translateY(-2px);
 }
 
 .controls button:active {
@@ -338,6 +351,8 @@ footer {
 #bgMusic {
     display: none;
 }
+
+/* MOBILE RESPONSIVE */
 
 @media (max-width: 560px) {
     .container {
@@ -376,33 +391,13 @@ footer {
     }
 
     .controls {
-        right: 10px;
-        bottom: 12px;
+        gap: 10px;
+        margin: 20px auto;
+        padding: 8px 4px;
     }
-}
-/* FIX: CHRISTMAS CONTROLS POSITION */
 
-.controls {
-    position: relative !important;
-    bottom: auto !important;
-    top: auto !important;
-    left: auto !important;
-    right: auto !important;
-    transform: none !important;
-
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-
-    width: 100%;
-    margin: 25px auto !important;
-    padding: 10px;
-    z-index: 5;
-}
-
-.controls button {
-    position: relative !important;
-    margin: 0 !important;
+    .controls button {
+        padding: 11px 14px;
+        font-size: 11px;
+    }
 }
