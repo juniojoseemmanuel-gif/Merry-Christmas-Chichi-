@@ -36,7 +36,6 @@ body {
     box-shadow: 0 15px 45px #51342b22;
     position: relative;
     z-index: 1;
-    overflow: hidden;
     border: 1px solid #eadcc9;
 }
 
@@ -117,9 +116,7 @@ h1 em, h2 em {
     to { opacity: 1; text-shadow: 0 0 15px #c69a5866; }
 }
 
-/* APPRECIATION */
-
-.appreciation {
+.appreciation, .letter {
     max-width: 680px;
     margin: 0 auto 80px;
     padding: 55px 40px;
@@ -158,8 +155,6 @@ h2 {
     font-style: italic;
     color: var(--wine);
 }
-
-/* GALLERY */
 
 .gallery-section {
     text-align: center;
@@ -218,17 +213,6 @@ h2 {
     height: 330px;
 }
 
-/* CHRISTMAS LETTER */
-
-.letter {
-    max-width: 680px;
-    margin: 0 auto 60px;
-    padding: 55px 40px;
-    text-align: center;
-    background: #f7f0e6;
-    border: 1px solid #d9c39f;
-}
-
 .signature {
     margin-top: 35px;
     font-family: 'Playfair Display', serif;
@@ -236,6 +220,7 @@ h2 {
     font-size: 17px;
     color: var(--sage);
     line-height: 1.8;
+    text-align: center;
 }
 
 .signature span {
@@ -252,7 +237,7 @@ footer {
     line-height: 2;
 }
 
-/* SNOW CONTAINER */
+/* SNOW */
 
 .snow-container,
 .sparkle-container {
@@ -263,19 +248,20 @@ footer {
 }
 
 .snow-container {
-    z-index: 5;
+    z-index: 10;
 }
 
 .sparkle-container {
-    z-index: 4;
+    z-index: 9;
 }
 
 .snowflake {
     position: absolute;
-    top: -25px;
-    color: white;
-    text-shadow: 0 0 7px #c6a36e;
+    top: -30px;
+    color: #ffffff;
+    text-shadow: 0 0 5px #9c7952, 0 0 10px #c69a58;
     animation: snowfall linear forwards;
+    user-select: none;
 }
 
 @keyframes snowfall {
@@ -283,16 +269,114 @@ footer {
         transform: translate3d(0, -5vh, 0) rotate(0deg);
         opacity: 0;
     }
-    10% {
-        opacity: .9;
-    }
-    90% {
-        opacity: .8;
-    }
+    10% { opacity: 1; }
+    90% { opacity: .9; }
     100% {
-        transform: translate3d(35px, 110vh, 0) rotate(360deg);
+        transform: translate3d(45px, 110vh, 0) rotate(360deg);
         opacity: 0;
     }
 }
 
-/* 
+/* SPARKLES */
+
+.sparkle {
+    position: absolute;
+    color: var(--gold);
+    text-shadow: 0 0 8px #c69a58;
+    animation: sparkleFade 4s ease forwards;
+}
+
+@keyframes sparkleFade {
+    0% { opacity: 0; transform: scale(.5); }
+    50% { opacity: 1; transform: scale(1.3); }
+    100% { opacity: 0; transform: scale(.5); }
+}
+
+/* BUTTONS */
+
+.controls {
+    position: fixed;
+    bottom: 15px;
+    right: 12px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.controls button {
+    border: 1px solid var(--gold);
+    background: var(--wine);
+    color: white;
+    padding: 12px 17px;
+    border-radius: 30px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    box-shadow: 0 4px 15px #00000022;
+    cursor: pointer;
+}
+
+.controls button:active {
+    transform: scale(.96);
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* HIDE VIDEO PLAYER */
+
+#bgMusic {
+    display: none;
+}
+
+@media (max-width: 560px) {
+    .container {
+        width: 95%;
+        padding: 22px 16px;
+        margin: 12px auto;
+    }
+
+    .hero {
+        padding: 75px 5px;
+    }
+
+    header {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .appreciation, .letter {
+        padding: 35px 20px;
+    }
+
+    .gallery {
+        gap: 12px;
+    }
+
+    .photo img {
+        height: 190px;
+    }
+
+    .photo-three {
+        width: 85%;
+    }
+
+    .photo-three img {
+        height: 250px;
+    }
+
+    .controls {
+        right: 10px;
+        bottom: 12px;
+    }
+}
