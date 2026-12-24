@@ -1,147 +1,162 @@
-// ===================================
-// CHRISTMAS SNOW ANIMATION
-// ===================================
+document.addEventListener("DOMContentLoaded", function () {
 
-const snowButton = document.getElementById("snowButton");
-const snowContainer = document.querySelector(".snow-container");
+    // SNOW EFFECT
 
-let snowEnabled = true;
-let snowInterval;
+    const snowContainer = document.querySelector(".snow-container");
+    const snowButton = document.getElementById("snowButton");
 
-function createSnow() {
-    if (!snowEnabled) return;
+    let snowEnabled = true;
+    let snowInterval;
 
-    const snow = document.createElement("span");
+    function createSnow() {
+        if (!snowEnabled || !snowContainer) return;
 
-    snow.classList.add("snowflake");
-    snow.textContent = Math.random() > 0.5 ? "❄" : "✧";
+        const snow = document.createElement("span");
 
-    snow.style.left = Math.random() * 100 + "vw";
-    snow.style.fontSize = (8 + Math.random() * 17) + "px";
+        snow.className = "snowflake";
+        snow.textContent = Math.random() > 0.5 ? "❄" : "✧";
 
-    const duration = 6 + Math.random() * 8;
-    snow.style.animationDuration = duration + "s";
+        snow.style.left = Math.random() * 100 + "vw";
+        snow.style.fontSize = (10 + Math.random() * 15) + "px";
 
-    snowContainer.appendChild(snow);
+        const duration = 6 + Math.random() * 6;
+        snow.style.animationDuration = duration + "s";
 
-    setTimeout(() => snow.remove(), duration * 1000);
-}
+        snowContainer.appendChild(snow);
 
-function startSnow() {
-    clearInterval(snowInterval);
-    snowInterval = setInterval(createSnow, 250);
-}
-
-// SNOW ON/OFF BUTTON
-
-snowButton.addEventListener("click", () => {
-    snowEnabled = !snowEnabled;
-
-    snowButton.textContent = snowEnabled
-        ? "❄ Snow: ON"
-        : "✧ Snow: OFF";
-
-    if (snowEnabled) {
-        startSnow();
-    } else {
-        clearInterval(snowInterval);
-        snowContainer.innerHTML = "";
+        setTimeout(() => snow.remove(), duration * 1000);
     }
-});
 
+    function startSnow() {
+        clearInterval(snowInterval);
 
-// ===================================
-// CHRISTMAS SPARKLES
-// ===================================
+        createSnow();
+        snowInterval = setInterval(createSnow, 250);
+    }
 
-const sparkleContainer = document.querySelector(".sparkle-container");
+    if (snowButton && snowContainer) {
+        snowButton.addEventListener("click", function () {
 
-function createSparkle() {
-    const sparkle = document.createElement("span");
+            snowEnabled = !snowEnabled;
 
-    sparkle.classList.add("sparkle");
-    sparkle.textContent = Math.random() > 0.5 ? "✧" : "✦";
+            snowButton.textContent = snowEnabled
+                ? "❄ Snow: ON"
+                : "✧ Snow: OFF";
 
-    sparkle.style.left = Math.random() * 100 + "vw";
-    sparkle.style.top = Math.random() * 100 + "vh";
-    sparkle.style.fontSize = (8 + Math.random() * 12) + "px";
-
-    sparkleContainer.appendChild(sparkle);
-
-    setTimeout(() => sparkle.remove(), 4000);
-}
-
-setInterval(createSparkle, 700);
-
-
-// ===================================
-// SCROLL REVEAL ANIMATION
-// ===================================
-
-const revealElements = document.querySelectorAll(
-    ".appreciation, .gallery-section, .letter"
-);
-
-if ("IntersectionObserver" in window) {
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                observer.unobserve(entry.target);
+            if (snowEnabled) {
+                startSnow();
+            } else {
+                clearInterval(snowInterval);
+                snowContainer.innerHTML = "";
             }
         });
-    }, {
-        threshold: 0.15
-    });
 
-    revealElements.forEach(element => {
-        element.classList.add("reveal");
-        observer.observe(element);
-    });
-
-} else {
-    revealElements.forEach(element => {
-        element.classList.add("visible");
-    });
-}
+        startSnow();
+    }
 
 
-// ===================================
-// CHRISTMAS BACKGROUND MUSIC
-// ===================================
+    // SPARKLES
 
-const bgMusic = document.getElementById("bgMusic");
-const musicButton = document.getElementById("musicButton");
+    const sparkleContainer = document.querySelector(".sparkle-container");
 
-musicButton.addEventListener("click", async () => {
+    function createSparkle() {
+        if (!sparkleContainer) return;
 
-    if (bgMusic.paused) {
+        const sparkle = document.createElement("span");
 
-        try {
-            await bgMusic.play();
-            musicButton.textContent = "♫ Pause Music";
-        } catch (error) {
-            musicButton.textContent = "Music unavailable";
-            console.error("Music could not play:", error);
-        }
+        sparkle.className = "sparkle";
+        sparkle.textContent = Math.random() > 0.5 ? "✧" : "✦";
+
+        sparkle.style.left = Math.random() * 100 + "vw";
+        sparkle.style.top = Math.random() * 100 + "vh";
+        sparkle.style.fontSize = (8 + Math.random() * 12) + "px";
+
+        sparkleContainer.appendChild(sparkle);
+
+        setTimeout(() => sparkle.remove(), 4000);
+    }
+
+    if (sparkleContainer) {
+        setInterval(createSparkle, 700);
+    }
+
+
+    // SCROLL REVEAL
+
+    const revealElements = document.querySelectorAll(
+        ".appreciation, .gallery-section, .letter"
+    );
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(function (entries) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+
+            });
+
+        }, { threshold: 0.15 });
+
+        revealElements.forEach(function (element) {
+            element.classList.add("reveal");
+            observer.observe(element);
+        });
 
     } else {
 
-        bgMusic.pause();
-        musicButton.textContent = "♫ Play Music";
+        revealElements.forEach(function (element) {
+            element.classList.add("visible");
+        });
+
+    }
+
+
+    // BACKGROUND MUSIC
+
+    const bgMusic = document.getElementById("bgMusic");
+    const musicButton = document.getElementById("musicButton");
+
+    if (bgMusic && musicButton) {
+
+        musicButton.addEventListener("click", async function () {
+
+            if (bgMusic.paused) {
+
+                try {
+                    await bgMusic.play();
+                    musicButton.textContent = "♫ Pause Music";
+                } catch (error) {
+                    musicButton.textContent = "Music couldn't play";
+                    console.error("Music error:", error);
+                }
+
+            } else {
+
+                bgMusic.pause();
+                musicButton.textContent = "♫ Play Music";
+
+            }
+
+        });
+
+        bgMusic.addEventListener("pause", function () {
+            musicButton.textContent = "♫ Play Music";
+        });
+
+        bgMusic.addEventListener("play", function () {
+            musicButton.textContent = "♫ Pause Music";
+        });
+
+        bgMusic.addEventListener("error", function () {
+            musicButton.textContent = "Music file not found";
+            console.error("Check your music file path and format.");
+        });
 
     }
 
 });
-
-bgMusic.addEventListener("ended", () => {
-    musicButton.textContent = "♫ Play Music";
-});
-
-
-// ===================================
-// START THE CHRISTMAS MAGIC
-// ===================================
-
-startSnow();file:///data/user/0/com.foxdebug.acodefree/files/public/Chichichi/script.js
