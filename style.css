@@ -380,3 +380,29 @@ footer {
         bottom: 12px;
     }
 }
+/* FIX: CHRISTMAS CONTROLS POSITION */
+
+.controls {
+    position: relative !important;
+    bottom: auto !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    width: 100%;
+    margin: 25px auto !important;
+    padding: 10px;
+    z-index: 5;
+}
+
+.controls button {
+    position: relative !important;
+    margin: 0 !important;
+}
